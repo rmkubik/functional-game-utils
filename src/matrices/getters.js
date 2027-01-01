@@ -40,8 +40,8 @@ const getCol = curry((matrix, colIndex) => {
  */
 const getDimensions = (matrix) => {
   return {
-    height: getCol(matrix, 0).length,
-    width: getRow(matrix, 0).length,
+    height: matrix.length,
+    width: matrix.length === 0 ? 0 : matrix[0].length,
   };
 };
 

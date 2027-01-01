@@ -35,6 +35,16 @@ describe("getCol", () => {
 });
 
 describe("getDimensions", () => {
+  it("counts rows even when the matrix has no columns", () => {
+    expect(getDimensions([])).toEqual({ width: 0, height: 0 });
+    expect(getDimensions([[]])).toEqual({ width: 0, height: 1 });
+    expect(getDimensions([[], []])).toEqual({ width: 0, height: 2 });
+  });
+
+  it("counts a column containing only undefined values", () => {
+    expect(getDimensions([[undefined]])).toEqual({ width: 1, height: 1 });
+  });
+
   it("should return correct width and height for square matrix", () => {
     const dimensions = { width: 3, height: 3 };
     const matrix = initMatrix(dimensions);
